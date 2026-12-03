@@ -1,0 +1,228 @@
+-------------------------------------------------------------------------------------------
+
+Implement Phase 9: Browser-Based Job Application Assistance.
+
+Use Playwright to build an application automation engine.
+
+Create reusable website-specific automation adapters.
+
+FUNCTIONALITY:
+
+1. Open a selected job application URL.
+2. Identify supported application forms.
+3. Detect common form fields.
+4. Fill verified personal details.
+5. Fill education details.
+6. Fill verified experience.
+7. Upload the job-specific customized resume.
+8. Attach the generated cover letter if required.
+9. Prepare known application responses.
+10. Save the prepared application.
+11. Display a complete application preview.
+12. Request explicit user approval.
+13. Submit only after approval.
+14. Verify the result.
+15. Save the confirmation information.
+
+APPLICATION STATES:
+
+- Discovered
+- Analyzed
+- Resume Generated
+- Awaiting Approval
+- Ready to Apply
+- Submitted
+- Failed
+- Confirmation Pending
+
+Create an application approval interface.
+
+If the website cannot be automated reliably, provide a manual application option with the relevant documents and original job URL.
+
+IMPORTANT:
+
+- Never bypass CAPTCHA or anti-bot controls.
+- Never bypass authentication.
+- Respect website terms and restrictions.
+- Never submit without user approval.
+- Never fabricate answers.
+- Ask the user about unknown application questions.
+- Never automatically accept legal declarations.
+- Prevent duplicate applications.
+- Only mark an application as submitted after verified confirmation.
+
+Implement a test mode using a local mock application form before connecting real websites.
+
+Do not claim support for websites that have not been tested.
+
+-------------------------------------------------------------------------------------------
+
+Implement Phase 10: Application Tracking System.
+
+Create a centralized application management dashboard.
+
+Store the following information for every application:
+
+- Company
+- Job title
+- Job description
+- Original application URL
+- Source
+- Match score
+- Customized resume
+- Cover letter
+- Application date
+- Submission confirmation
+- Application reference number
+- Current status
+- Notes
+- Last updated date
+
+APPLICATION STATUSES:
+
+- Awaiting Approval
+- Ready to Apply
+- Submitted
+- Under Review
+- Interview Scheduled
+- Rejected
+- Withdrawn
+- Failed
+
+FUNCTIONALITY:
+
+1. Create a searchable application table.
+2. Create a Kanban application tracker.
+3. Filter by company.
+4. Filter by application status.
+5. Filter by date.
+6. Update statuses manually.
+7. Add notes.
+8. View application history.
+9. Download the exact resume used for an application.
+10. Open the original job listing.
+11. Prevent duplicate applications.
+
+Create application activity logs.
+
+Ensure the dashboard displays accurate database information rather than hardcoded statistics.
+
+-------------------------------------------------------------------------------------------
+
+Implement Phase 11: Email Notification System.
+
+Integrate Gmail API or SMTP.
+
+Create configurable email notifications.
+
+NOTIFICATION TYPES:
+
+1. New relevant job discovered.
+2. Job matching completed.
+3. Customized resume generated.
+4. Application awaiting approval.
+5. Application successfully submitted.
+6. Application submission failed.
+7. Interview reminder.
+8. Daily job discovery summary.
+
+Email templates should include:
+
+- Company name
+- Job title
+- Match score
+- Location
+- Application URL
+- Application status
+- Relevant dates
+
+Implement a daily summary email.
+
+Allow users to enable and disable notification categories.
+
+Store notification history in PostgreSQL.
+
+Track:
+- Recipient
+- Notification type
+- Timestamp
+- Delivery status
+- Related job ID
+- Related application ID
+
+Use environment variables for email configuration.
+
+Test email delivery using a test account before production deployment.
+
+-------------------------------------------------------------------------------------------
+
+Implement Phase 12: Final Testing, Optimization and Deployment.
+
+Review the complete Ruru AI application.
+
+TESTING:
+
+1. Test user registration and login.
+2. Test resume upload.
+3. Test PDF/DOCX parsing.
+4. Test resume editing.
+5. Test job source management.
+6. Test job extraction.
+7. Test duplicate detection.
+8. Test AI job matching.
+9. Test resume customization.
+10. Test PDF/DOCX generation.
+11. Test cover letter generation.
+12. Test application preparation.
+13. Test application approval.
+14. Test application tracking.
+15. Test email notifications.
+16. Test background processing.
+17. Test database persistence.
+18. Test user data isolation.
+
+FIX:
+- Backend errors.
+- Frontend errors.
+- Broken API endpoints.
+- Incorrect database relationships.
+- UI responsiveness issues.
+- Background worker failures.
+- Integration failures.
+- Duplicate application problems.
+
+SECURITY:
+
+Review API authentication, access control, file uploads, sensitive credentials and user data isolation.
+
+DEPLOYMENT:
+
+1. Configure Docker.
+2. Configure Docker Compose.
+3. Configure PostgreSQL.
+4. Configure Redis.
+5. Configure Celery workers.
+6. Deploy FastAPI.
+7. Deploy Next.js.
+8. Configure environment variables.
+9. Configure HTTPS.
+10. Enable persistent background monitoring.
+
+DOCUMENTATION:
+
+Create:
+- README.md
+- Installation guide
+- API documentation
+- Environment configuration guide
+- Database setup instructions
+- Deployment instructions
+- Troubleshooting guide
+
+FINAL REQUIREMENT:
+
+The system must work end-to-end.
+
+A user should be able to upload a resume, configure job sources, discover vacancies, analyze matching jobs, generate customized resumes, prepare applications, approve submissions, track application history and receive email notifications.
+
+Do not mark the project complete until all core workflows have been tested.

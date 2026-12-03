@@ -1,0 +1,28 @@
+{
+    # Automatic HTTPS with Let's Encrypt when RURU_DOMAIN is a public domain,
+    # or set RURU_TLS_MODE=internal in local environments.
+    email {$ACME_EMAIL:admin@example.com}
+}
+
+{$RURU_DOMAIN:localhost} {
+    encode gzip zstd
+
+    header {
+        X-Content-Type-Options "nosniff"
+        X-Frame-Options "SAMEORIGIN"
+        Referrer-Policy "strict-origin-when-cross-origin"
+        Strict-Transport-Security "max-age=31536000; includeSubDomains"
+    }
+
+    @backend_paths {
+        path /api/* /docs /redoc /openapi.json /health
+    }
+
+    handle @backend_paths {
+        reverse_proxy backend:8000
+    }
+
+    handle {
+        reverse_proxy frontend:3000
+    }
+}

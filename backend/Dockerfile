@@ -8,6 +8,7 @@ WORKDIR /app
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     curl \
+    ca-certificates \
     && rm -rf /var/lib/apt/lists/*
 
 COPY pyproject.toml ./
@@ -16,12 +17,15 @@ COPY alembic ./alembic
 COPY alembic.ini ./alembic.ini
 COPY docker-entrypoint.sh ./docker-entrypoint.sh
 
-RUN sed -i 's/\r$//' /app/docker-entrypoint.sh \
+RUN python -c "from pathlib import Path; p = Path('/app/docker-entrypoint.sh'); p.write_bytes(p.read_bytes().replace(b'\r\n', b'\n'))" \
     && chmod +x /app/docker-entrypoint.sh \
-    && pip install --no-cache-dir --upgrade pip setuptools wheel \
-    && pip install --no-cache-dir . \
-    && playwright install --with-deps chromium \
     && mkdir -p /app/storage/resumes
+
+RUN python -m pip install --no-cache-dir --upgrade pip setuptools wheel \
+    && python -m pip install --no-cache-dir .
+
+RUN python -m playwright install chromium \
+    && python -m playwright install-deps chromium
 
 EXPOSE 8000
 

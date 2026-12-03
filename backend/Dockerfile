@@ -6,22 +6,8 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 
-# Install Chromium runtime libraries for Playwright Phase 9 automation
 RUN apt-get update && apt-get install -y --no-install-recommends \
     curl \
-    libnss3 \
-    libnspr4 \
-    libatk1.0-0 \
-    libatk-bridge2.0-0 \
-    libcups2 \
-    libdrm2 \
-    libxkbcommon0 \
-    libxcomposite1 \
-    libxdamage1 \
-    libxfixes3 \
-    libxrandr2 \
-    libgbm1 \
-    libasound2 \
     && rm -rf /var/lib/apt/lists/*
 
 COPY pyproject.toml ./
@@ -30,10 +16,11 @@ COPY alembic ./alembic
 COPY alembic.ini ./alembic.ini
 COPY docker-entrypoint.sh ./docker-entrypoint.sh
 
-RUN pip install --no-cache-dir --upgrade pip \
-    && pip install --no-cache-dir . \
-    && playwright install chromium \
+RUN sed -i 's/\r$//' /app/docker-entrypoint.sh \
     && chmod +x /app/docker-entrypoint.sh \
+    && pip install --no-cache-dir --upgrade pip setuptools wheel \
+    && pip install --no-cache-dir . \
+    && playwright install --with-deps chromium \
     && mkdir -p /app/storage/resumes
 
 EXPOSE 8000

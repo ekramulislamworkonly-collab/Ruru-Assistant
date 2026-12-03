@@ -9,6 +9,7 @@ WORKDIR /app
 RUN apt-get update && apt-get install -y --no-install-recommends \
     curl \
     ca-certificates \
+    libatomic1 \
     && rm -rf /var/lib/apt/lists/*
 
 COPY pyproject.toml ./
@@ -24,8 +25,8 @@ RUN python -c "from pathlib import Path; p = Path('/app/docker-entrypoint.sh'); 
 RUN python -m pip install --no-cache-dir --upgrade pip setuptools wheel \
     && python -m pip install --no-cache-dir .
 
-RUN python -m playwright install chromium \
-    && python -m playwright install-deps chromium
+RUN python -m playwright install-deps chromium \
+    && python -m playwright install chromium
 
 EXPOSE 8000
 
